@@ -1,0 +1,61 @@
+@model IEnumerable<StudentListItem>
+@{
+    ViewData["Title"] = "Студенттер";
+}
+<section class="students-page">
+    <div class="container">
+        <div class="students-heading">
+            <div>
+                <div class="section-kicker">ҚАУІПСІЗ КАБИНЕТ</div>
+                <h1>Студенттер</h1>
+                <p>Тіркелген студенттер тізімі және рөлге сай басқару.</p>
+            </div>
+            <div class="count-card"><strong>@Model.Count()</strong><span>студент</span></div>
+        </div>
+        @if (TempData["StatusMessage"] is string message)
+        {
+            <div class="status-banner" role="status">@message</div>
+        }
+        <div class="table-card">
+            <div class="table-top"><span>ҚАУЫМДАСТЫҚ ТІЗІМІ</span><span class="role-badge">@((User.IsInRole("Admin")) ? "Admin қолжетімділігі" : "Тек оқу режимі")</span></div>
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="student-table">
+                        <thead><tr><th>СТУДЕНТ</th><th>EMAIL</th><th>РӨЛ</th>@if (User.IsInRole("Admin")) { <th>ӘРЕКЕТ</th> }</tr></thead>
+                        <tbody>
+                        @foreach (var student in Model)
+                        {
+                            <tr>
+                                <td><div class="student-name"><span class="avatar">@student.FirstName[..1].ToUpperInvariant()</span><span>@student.FirstName @student.LastName</span></div></td>
+                                <td class="email-cell">@student.Email</td>
+                                <td><span class="student-badge">Student</span></td>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <td>
+                                        <form asp-action="Delete" asp-route-id="@student.Id" method="post" onsubmit="return confirm('Осы студентті жоясыз ба?');">
+                                            <button type="submit" class="delete-button">Жою</button>
+                                        </form>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="empty-state"><span>✦</span><h2>Әзірге студент жоқ</h2><p>Тіркелген студенттер осы жерде көрінеді.</p></div>
+            }
+        </div>
+        @if (!User.IsInRole("Admin"))
+        {
+            <div class="permission-note"><span>i</span> Сіз Student рөліндесіз: тізімді қарай аласыз, бірақ жазбаларды жоя алмайсыз.</div>
+        }
+        else
+        {
+            <div class="permission-note admin-note"><span>✓</span> Сіз Admin рөліндесіз: студенттер тізімін басқара аласыз.</div>
+        }
+    </div>
+</section>

@@ -1,0 +1,28 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Жүйеге кіру";
+}
+<section class="auth-section login-section">
+    <div class="auth-aside">
+        <div class="aside-orb"></div>
+        <div class="eyebrow"><span class="pulse-dot"></span> ҚАЙТА ҚОШ КЕЛДІҢІЗ</div>
+        <h1>Білімге бастар<br /><span>жол осында.</span></h1>
+        <p>Аккаунтыңызға кіріп, оқу порталының жеке мүмкіндіктеріне қол жеткізіңіз.</p>
+        <div class="aside-check"><span>✓</span> Қорғалған жеке кабинет</div>
+        <div class="aside-check"><span>✓</span> Рөлге сай қолжетімділік</div>
+    </div>
+    <div class="auth-card">
+        <div class="form-heading"><div class="section-kicker">ЖЕКЕ КАБИНЕТ</div><h2>Қайта оралу</h2><p>Email мен құпиясөзіңізді енгізіңіз.</p></div>
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="form-field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="username" placeholder="name@example.com" /><span asp-validation-for="Email"></span></div>
+            <div class="form-field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="current-password" placeholder="Құпиясөзіңіз" /><span asp-validation-for="Password"></span></div>
+            <label class="remember-row"><input asp-for="RememberMe" /> <span>Мені есте сақтау</span></label>
+            <button type="submit" class="btn btn-primary btn-submit">Жүйеге кіру <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="form-switch">Жаңа қолданушысыз ба? <a asp-action="Register">Тіркелу</a></div>
+    </div>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

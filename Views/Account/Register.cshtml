@@ -1,0 +1,35 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Тіркелу";
+}
+<section class="auth-section">
+    <div class="auth-aside">
+        <div class="aside-orb"></div>
+        <div class="eyebrow"><span class="pulse-dot"></span> БІР ҚАДАМ АЛҒА</div>
+        <h1>Өз жолыңды<br /><span>бүгін баста.</span></h1>
+        <p>Оқу қауымдастығына қосылып, студенттер порталының мүмкіндіктерін пайдаланыңыз.</p>
+        <div class="aside-check"><span>✓</span> Тегін және қауіпсіз тіркелу</div>
+        <div class="aside-check"><span>✓</span> Student рөлі автоматты беріледі</div>
+    </div>
+    <div class="auth-card">
+        <div class="form-heading"><div class="section-kicker">ЖАҢА АККАУНТ</div><h2>Тіркелу</h2><p>Ақпаратыңызды төменде енгізіңіз.</p></div>
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div class="form-row">
+                <div class="form-field"><label asp-for="FirstName"></label><input asp-for="FirstName" autocomplete="given-name" placeholder="Мысалы, Айдана" /><span asp-validation-for="FirstName"></span></div>
+                <div class="form-field"><label asp-for="LastName"></label><input asp-for="LastName" autocomplete="family-name" placeholder="Мысалы, Әлиева" /><span asp-validation-for="LastName"></span></div>
+            </div>
+            <div class="form-field"><label asp-for="Email"></label><input asp-for="Email" autocomplete="email" placeholder="name@example.com" /><span asp-validation-for="Email"></span></div>
+            <div class="form-row">
+                <div class="form-field"><label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" placeholder="Кемінде 8 таңба" /><span asp-validation-for="Password"></span></div>
+                <div class="form-field"><label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" autocomplete="new-password" placeholder="Құпиясөзді қайталаңыз" /><span asp-validation-for="ConfirmPassword"></span></div>
+            </div>
+            <div class="password-hint">Кемінде 8 таңба, бір бас әріп және бір сан қажет.</div>
+            <button type="submit" class="btn btn-primary btn-submit">Аккаунт ашу <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="form-switch">Аккаунтыңыз бар ма? <a asp-action="Login">Жүйеге кіру</a></div>
+    </div>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

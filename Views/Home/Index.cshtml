@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Оқу порталы";
+}
+
+<section class="hero">
+    <div class="hero-grid"></div>
+    <div class="container hero-content">
+        <div class="eyebrow"><span class="pulse-dot"></span> ҚАУІПСІЗ ОҚУ ОРТАСЫ</div>
+        <h1>Оқу жолыңызға<br /><span>жаңа мүмкіндік.</span></h1>
+        <p>Жеке кабинетке кіріп, студенттер тізімін көріңіз. Қолжетімділік рөлдер арқылы қорғалған.</p>
+        <div class="hero-actions">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Students" asp-action="Index">Студенттер тізімін ашу <span aria-hidden="true">→</span></a>
+            }
+            else
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Тегін тіркелу <span aria-hidden="true">→</span></a>
+                <a class="btn btn-ghost btn-lg" asp-controller="Account" asp-action="Login">Жүйеге кіру</a>
+            }
+        </div>
+        <div class="hero-note"><span class="note-icon">✓</span> Жеке деректеріңіз Identity көмегімен қорғалған</div>
+    </div>
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+</section>
+
+<section class="container features">
+    <div class="section-kicker">ПОРТАЛ МҮМКІНДІКТЕРІ</div>
+    <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon purple">01</div><h2>Қауіпсіз кіру</h2><p>Құпиясөздер Identity арқылы хэштеліп, тіркелгі қорғалады.</p></article>
+        <article class="feature-card"><div class="feature-icon blue">02</div><h2>Student рөлі</h2><p>Тіркелген әр пайдаланушыға Student рөлі автоматты беріледі.</p></article>
+        <article class="feature-card"><div class="feature-icon green">03</div><h2>Admin бақылауы</h2><p>Студенттерді жою сияқты әрекеттер тек Admin-ге рұқсат.</p></article>
+    </div>
+</section>
